@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MatchaBoy POS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .nav-active { color: #166534; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-gray-100 pb-20"> <main class="w-full">
+        @yield('content')
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around items-center py-3 shadow-lg z-50">
+        <a href="/kasir" class="flex flex-col items-center {{ Request::is('kasir') ? 'nav-active' : 'text-gray-400' }}">
+            <i class="fas fa-shopping-basket text-xl"></i>
+            <span class="text-xs">Kasir</span>
+        </a>
+        <a href="/pengeluaran" class="flex flex-col items-center {{ Request::is('pengeluaran') ? 'nav-active' : 'text-gray-400' }}">
+            <i class="fas fa-wallet text-xl"></i>
+            <span class="text-xs">Biaya</span>
+        </a>
+        <a href="/laporan" class="flex flex-col items-center {{ Request::is('laporan') ? 'nav-active' : 'text-gray-400' }}">
+            <i class="fas fa-history text-xl"></i>
+            <span class="text-xs">Riwayat</span>
+        </a>
+    </nav>
+
+</body>
+</html>
